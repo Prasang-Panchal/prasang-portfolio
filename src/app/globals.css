@@ -82,3 +82,52 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.28);
 }
+
+/* Seamless continuous coffee steam (0 -> peak -> 0 opacity, no loop pop) */
+@keyframes steamRiseA {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scaleX(0.88) scaleY(0.85);
+  }
+  25% {
+    opacity: 0.55;
+    transform: translate3d(3px, 0px, 0) scaleX(0.96) scaleY(0.95);
+  }
+  65% {
+    opacity: 0.36;
+    transform: translate3d(-4px, -16px, 0) scaleX(1.08) scaleY(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(3px, -30px, 0) scaleX(1.22) scaleY(1.18);
+  }
+}
+
+@keyframes steamRiseB {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scaleX(0.9) scaleY(0.85);
+  }
+  28% {
+    opacity: 0.48;
+    transform: translate3d(-3px, -2px, 0) scaleX(0.98) scaleY(0.96);
+  }
+  68% {
+    opacity: 0.3;
+    transform: translate3d(4px, -18px, 0) scaleX(1.1) scaleY(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-2px, -32px, 0) scaleX(1.24) scaleY(1.2);
+  }
+}
+
+.steam-wisp-a {
+  animation: steamRiseA 4.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.steam-wisp-b {
+  animation: steamRiseB 4.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}

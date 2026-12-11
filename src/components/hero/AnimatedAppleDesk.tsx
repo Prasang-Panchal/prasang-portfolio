@@ -7,42 +7,35 @@ import gsap from "gsap";
 const STEAM_WISPS = [
   {
     id: "wisp-1",
-    path: "M22 68 Q15 50 24 34 Q31 20 23 8",
-    stroke: "rgba(255,255,255,0.68)",
-    strokeWidth: 2.6,
-    fromY: 6,
-    toY: -26,
-    toX: 5,
-    fromOpacity: 0.72,
-    toScale: 1.15,
-    duration: 2.4,
-    delay: 0,
+    path: "M22 72 Q15 52 24 34 Q31 18 23 4",
+    stroke: "rgba(255,255,255,0.62)",
+    strokeWidth: 3.2,
+    animClass: "steam-wisp-a",
+    delay: "0s",
   },
   {
     id: "wisp-2",
-    path: "M32 70 Q40 52 30 35 Q24 22 33 6",
-    stroke: "rgba(255,255,255,0.58)",
-    strokeWidth: 2.4,
-    fromY: 6,
-    toY: -30,
-    toX: -6,
-    fromOpacity: 0.65,
-    toScale: 1.2,
-    duration: 2.9,
-    delay: 0.8,
+    path: "M32 74 Q40 54 30 35 Q24 20 33 4",
+    stroke: "rgba(255,255,255,0.54)",
+    strokeWidth: 2.8,
+    animClass: "steam-wisp-b",
+    delay: "-1.4s",
   },
   {
     id: "wisp-3",
-    path: "M27 68 Q20 48 29 32 Q34 20 27 10",
-    stroke: "rgba(255,255,255,0.48)",
-    strokeWidth: 2,
-    fromY: 4,
-    toY: -24,
-    toX: 3,
-    fromOpacity: 0.55,
-    toScale: 1.12,
-    duration: 2.6,
-    delay: 1.6,
+    path: "M27 72 Q20 50 29 32 Q34 18 27 6",
+    stroke: "rgba(255,255,255,0.46)",
+    strokeWidth: 2.6,
+    animClass: "steam-wisp-a",
+    delay: "-2.6s",
+  },
+  {
+    id: "wisp-4",
+    path: "M35 72 Q28 52 36 36 Q40 22 33 8",
+    stroke: "rgba(255,255,255,0.4)",
+    strokeWidth: 2.4,
+    animClass: "steam-wisp-b",
+    delay: "-3.5s",
   },
 ];
 
@@ -57,8 +50,14 @@ export default function AnimatedAppleDesk() {
 
     const ctx = gsap.context(() => {
       gsap.set(frame, { transformPerspective: 1200 });
-      rotateXTo.current = gsap.quickTo(frame, "rotateX", { duration: 0.5, ease: "power2.out" });
-      rotateYTo.current = gsap.quickTo(frame, "rotateY", { duration: 0.5, ease: "power2.out" });
+      rotateXTo.current = gsap.quickTo(frame, "rotateX", {
+        duration: 0.5,
+        ease: "power2.out",
+      });
+      rotateYTo.current = gsap.quickTo(frame, "rotateY", {
+        duration: 0.5,
+        ease: "power2.out",
+      });
 
       gsap.to(".monitor-ambient-glow", {
         opacity: 0.42,
@@ -66,23 +65,6 @@ export default function AnimatedAppleDesk() {
         repeat: -1,
         yoyo: true,
         ease: "sine.inOut",
-      });
-
-      STEAM_WISPS.forEach((w) => {
-        gsap.fromTo(
-          `.${w.id}`,
-          { y: w.fromY, x: 0, opacity: w.fromOpacity, scale: 0.9 },
-          {
-            y: w.toY,
-            x: w.toX,
-            opacity: 0,
-            scale: w.toScale,
-            duration: w.duration,
-            delay: w.delay,
-            repeat: -1,
-            ease: "power1.out",
-          }
-        );
       });
     }, frameRef);
 
@@ -113,8 +95,8 @@ export default function AnimatedAppleDesk() {
     >
       <div className="relative w-full aspect-[3/2] rounded-2xl overflow-hidden bg-zinc-950">
         <Image
-          src="/images/studio-workspace-v2.jpg"
-          alt="Prasang seated at his studio desk with Apple Studio Display, MacBook Pro, iPad Pro, iPhone Pro, AirPods Max, AirPods, Apple Vision Pro, Magic Keyboard, and Apple Watch"
+          src="/images/prasang.png"
+          alt="Prasang seated at his studio desk in a black gaming chair with Apple Studio Display, MacBook Pro, iPad Pro, iPhone Pro, AirPods Max, AirPods, Apple Vision Pro, Magic Keyboard, and Apple Watch"
           fill
           priority
           sizes="(max-width: 1024px) 100vw, 58vw"
@@ -129,36 +111,55 @@ export default function AnimatedAppleDesk() {
             top: "31%",
             width: "21%",
             height: "24%",
-            background: "radial-gradient(circle, rgba(255,255,255,0.22), transparent 70%)",
+            background:
+              "radial-gradient(circle, rgba(255,255,255,0.22), transparent 70%)",
           }}
         />
 
-        {/* Rising Steam Animation over the Stoneware Coffee Mug */}
-        <svg
-          viewBox="0 0 60 80"
-          className="pointer-events-none absolute w-14 h-20 overflow-visible"
-          style={{ left: "31.2%", top: "67.5%" }}
+        {/* Continuous Seamless Rising Steam over Stoneware Mug */}
+        <div
+          className="pointer-events-none absolute w-14 h-24"
+          style={{
+            left: "31.2%",
+            top: "64%",
+            maskImage:
+              "linear-gradient(to top, transparent 0%, black 22%, black 75%, transparent 100%)",
+            WebkitMaskImage:
+              "linear-gradient(to top, transparent 0%, black 22%, black 75%, transparent 100%)",
+          }}
           aria-hidden="true"
         >
-          <defs>
-            <filter id="steamBlur" x="-30%" y="-30%" width="160%" height="160%">
-              <feGaussianBlur stdDeviation="1.4" />
-            </filter>
-          </defs>
-          <g filter="url(#steamBlur)">
-            {STEAM_WISPS.map((w) => (
-              <path
-                key={w.id}
-                className={w.id}
-                d={w.path}
-                fill="none"
-                stroke={w.stroke}
-                strokeWidth={w.strokeWidth}
-                strokeLinecap="round"
-              />
-            ))}
-          </g>
-        </svg>
+          <svg viewBox="0 0 60 84" className="w-full h-full overflow-visible">
+            <defs>
+              <filter
+                id="steamBlur"
+                x="-40%"
+                y="-40%"
+                width="180%"
+                height="180%"
+              >
+                <feGaussianBlur stdDeviation="2.2" />
+              </filter>
+            </defs>
+            <g filter="url(#steamBlur)">
+              {STEAM_WISPS.map((w) => (
+                <path
+                  key={w.id}
+                  d={w.path}
+                  fill="none"
+                  stroke={w.stroke}
+                  strokeWidth={w.strokeWidth}
+                  strokeLinecap="round"
+                  className={w.animClass}
+                  style={{
+                    animationDelay: w.delay,
+                    transformOrigin: "50% 80%",
+                  }}
+                />
+              ))}
+            </g>
+          </svg>
+        </div>
       </div>
     </div>
   );

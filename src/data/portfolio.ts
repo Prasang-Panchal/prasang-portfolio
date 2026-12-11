@@ -56,8 +56,7 @@ export const PROFILE = {
   location: "Ahmedabad, Gujarat, India",
   phone: "+91 73594 19188",
   email: "prasangpanchal07@gmail.com",
-  // Replace with your exact LinkedIn profile URL
-  linkedinUrl: "https://www.linkedin.com",
+  linkedinUrl: "https://www.linkedin.com/in/prasang-panchal-670407243",
   summary:
     "Full stack developer building responsive web applications and production platforms with Next.js, React.js, NestJS, and TypeScript. Skilled in REST API integration, authentication workflows, reusable component design, and relational and NoSQL database management (PostgreSQL, MySQL, MongoDB, Oracle). Delivered end-to-end websites and full-stack features for an AI-powered job application automation platform, working with cross-functional teams in Git-based workflows.",
 };
@@ -140,7 +139,14 @@ export const PRODUCTION_PRODUCT: ProductionProductItem = {
     "Integrated existing Python-based AutoApply APIs into the frontend and backend automated job application workflow.",
     "Structured and managed candidate and application data in PostgreSQL.",
   ],
-  stack: ["Next.js", "TypeScript", "NestJS", "PostgreSQL", "Python AutoApply APIs", "Auth"],
+  stack: [
+    "Next.js",
+    "TypeScript",
+    "NestJS",
+    "PostgreSQL",
+    "Python AutoApply APIs",
+    "Auth",
+  ],
 };
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
@@ -231,7 +237,16 @@ export const EXPERIENCES: ExperienceItem[] = [
       "Contributed to web development for MRM Healthcare, a medical billing and revenue cycle management company.",
       "Collaborated with cross-functional teams to deliver production-ready features using Git-based workflows.",
     ],
-    stack: ["Next.js", "React.js", "NestJS", "TypeScript",'JavaScript', "PostgreSQL", "Python APIs", "Git"],
+    stack: [
+      "Next.js",
+      "React.js",
+      "NestJS",
+      "TypeScript",
+      "JavaScript",
+      "PostgreSQL",
+      "Python APIs",
+      "Git",
+    ],
   },
   {
     id: "beyondata",
@@ -245,7 +260,14 @@ export const EXPERIENCES: ExperienceItem[] = [
       "Implemented authentication, authorization, and database-driven features; resolved bugs and improved application performance.",
       "Partnered with senior developers to deliver scalable solutions aligned with enterprise development standards.",
     ],
-    stack: ["Oracle APEX", "Oracle", "SQL", "PL/SQL", "Authentication", "Dashboards"],
+    stack: [
+      "Oracle APEX",
+      "Oracle",
+      "SQL",
+      "PL/SQL",
+      "Authentication",
+      "Dashboards",
+    ],
   },
   {
     id: "techmayntra",
