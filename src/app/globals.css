@@ -131,3 +131,16 @@ body {
   animation: steamRiseB 4.8s ease-in-out infinite;
   will-change: transform, opacity;
 }
+
+@keyframes monitorGlow {
+  0%, 100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.42;
+  }
+}
+
+.monitor-ambient-glow {
+  animation: monitorGlow 5.6s ease-in-out infinite;
+}
