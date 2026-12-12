@@ -57,6 +57,8 @@ export const PROFILE = {
   phone: "+91 73594 19188",
   email: "prasangpanchal07@gmail.com",
   linkedinUrl: "https://www.linkedin.com/in/prasang-panchal-670407243",
+  whatsappUrl:
+    "https://wa.me/917359419188?text=Hi%20Prasang%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect.",
   summary:
     "Full stack developer building responsive web applications and production platforms with Next.js, React.js, NestJS, and TypeScript. Skilled in REST API integration, authentication workflows, reusable component design, and relational and NoSQL database management (PostgreSQL, MySQL, MongoDB, Oracle). Delivered end-to-end websites and full-stack features for an AI-powered job application automation platform, working with cross-functional teams in Git-based workflows.",
 };

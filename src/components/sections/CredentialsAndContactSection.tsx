@@ -83,7 +83,7 @@ export default function CredentialsAndContactSection() {
         </div>
       </section>
 
-      <footer id="contact" className="relative py-16 px-4 sm:px-6 border-t border-white/[0.06]">
+      <footer id="contact" className="relative pt-16 pb-24 px-4 sm:px-6 border-t border-white/[0.06]">
         <div className="max-w-7xl mx-auto">
           <LiquidGlassCard className="reveal-card p-7 sm:p-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
