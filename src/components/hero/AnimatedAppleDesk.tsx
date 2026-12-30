@@ -105,7 +105,7 @@ export default function AnimatedAppleDesk() {
 
         <Image
           ref={imgRef}
-          src="/images/prasang.png"
+          src="/images/prasang-cartoon.jpg"
           alt="Prasang seated at his studio desk in a black gaming chair with Apple Studio Display, MacBook Pro, iPad Pro, iPhone Pro, AirPods Max, AirPods, Apple Vision Pro, Magic Keyboard, and Apple Watch"
           fill
           priority
@@ -146,7 +146,10 @@ export default function AnimatedAppleDesk() {
               }}
               aria-hidden="true"
             >
-              <svg viewBox="0 0 60 84" className="w-full h-full overflow-visible">
+              <svg
+                viewBox="0 0 60 84"
+                className="w-full h-full overflow-visible"
+              >
                 <defs>
                   <filter
                     id="steamBlur"

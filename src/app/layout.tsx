@@ -15,6 +15,26 @@ export const metadata: Metadata = {
     "Oracle APEX",
     "Ahmedabad",
   ],
+  openGraph: {
+    title: "Prasang Panchal — Full Stack Developer | Software Developer",
+    description:
+      "Full stack developer building responsive web applications and production platforms with Next.js, React.js, NestJS, TypeScript, and PostgreSQL.",
+    images: [
+      {
+        url: "/images/prasang.png",
+        width: 1248,
+        height: 832,
+        alt: "Prasang Panchal — Full Stack Developer",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Prasang Panchal — Full Stack Developer | Software Developer",
+    description:
+      "Full stack developer building responsive web applications and production platforms with Next.js, React.js, NestJS, and TypeScript.",
+    images: ["/images/prasang.png"],
+  },
 };
 
 export default function RootLayout({

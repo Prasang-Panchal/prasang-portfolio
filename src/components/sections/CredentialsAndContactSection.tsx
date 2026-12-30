@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { ArrowUp, Award, Check, Copy, ExternalLink, GraduationCap, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUp, Award, Check, Copy, ExternalLink, GraduationCap, Mail, MapPin } from "lucide-react";
 import { CERTIFICATIONS, EDUCATION, PROFILE } from "@/data/portfolio";
 import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 import { scrollToTop } from "@/lib/scroll";
@@ -10,7 +10,7 @@ import SectionHeader from "@/components/ui/SectionHeader";
 import { TechIcon } from "@/components/icons/TechIcons";
 
 export default function CredentialsAndContactSection() {
-  const { copiedKey, copy } = useCopyToClipboard<"email" | "phone">();
+  const { copiedKey, copy } = useCopyToClipboard<"email">();
   const [year, setYear] = useState<number>(() => new Date().getFullYear());
 
   useEffect(() => {
@@ -83,7 +83,7 @@ export default function CredentialsAndContactSection() {
         </div>
       </section>
 
-      <footer id="contact" className="relative pt-16 pb-24 px-4 sm:px-6 border-t border-white/[0.06]">
+      <footer id="contact" className="relative py-16 px-4 sm:px-6 border-t border-white/[0.06]">
         <div className="max-w-7xl mx-auto">
           <LiquidGlassCard className="reveal-card p-7 sm:p-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -121,35 +121,6 @@ export default function CredentialsAndContactSection() {
                     className="px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-white/10 text-xs text-zinc-300 inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
                   >
                     {copiedKey === "email" ? (
-                      <>
-                        <Check className="w-3.5 h-3.5 text-emerald-400" />
-                        <span>Copied</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="w-3.5 h-3.5" />
-                        <span>Copy</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-
-                <div className="rounded-xl bg-black/40 border border-white/[0.08] p-4 flex items-center justify-between gap-3">
-                  <a
-                    href={`tel:${PROFILE.phone.replace(/\s+/g, "")}`}
-                    className="flex items-center gap-3 min-w-0 group"
-                  >
-                    <Phone className="w-4 h-4 text-zinc-400 shrink-0" />
-                    <span className="text-sm text-zinc-100 group-hover:underline">
-                      {PROFILE.phone}
-                    </span>
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => copy(PROFILE.phone, "phone")}
-                    className="px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-white/10 text-xs text-zinc-300 inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
-                  >
-                    {copiedKey === "phone" ? (
                       <>
                         <Check className="w-3.5 h-3.5 text-emerald-400" />
                         <span>Copied</span>

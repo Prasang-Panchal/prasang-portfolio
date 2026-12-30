@@ -1,6 +1,5 @@
 import SmoothScrollProvider from "@/components/providers/SmoothScrollProvider";
 import FloatingGlassNav from "@/components/layout/FloatingGlassNav";
-import FloatingWhatsAppButton from "@/components/layout/FloatingWhatsAppButton";
 import HeroSection from "@/components/sections/HeroSection";
 import SkillsSection from "@/components/sections/SkillsSection";
 import ExperienceSection from "@/components/sections/ExperienceSection";
@@ -35,8 +34,6 @@ export default function HomePage() {
           <ProjectsSection />
           <CredentialsAndContactSection />
         </main>
-
-        <FloatingWhatsAppButton />
       </div>
     </SmoothScrollProvider>
   );

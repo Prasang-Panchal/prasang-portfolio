@@ -1,13 +1,13 @@
 "use client";
 
 import React from "react";
-import { Check, Copy, Download, ExternalLink, Mail, MapPin, Phone } from "lucide-react";
+import { Check, Copy, Download, ExternalLink, Mail, MapPin } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 import AnimatedAppleDesk from "@/components/hero/AnimatedAppleDesk";
 
 export default function HeroSection() {
-  const { copiedKey, copy } = useCopyToClipboard<"email" | "phone">();
+  const { copiedKey, copy } = useCopyToClipboard<"email">();
 
   return (
     <section
@@ -31,21 +31,6 @@ export default function HeroSection() {
           </div>
 
           <div className="hero-stagger flex flex-wrap items-center gap-2 text-xs text-zinc-300">
-            <button
-              type="button"
-              onClick={() => copy(PROFILE.phone, "phone")}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 hover:border-white/25 hover:text-white transition-colors cursor-pointer"
-              title="Copy phone number"
-            >
-              <Phone className="w-3.5 h-3.5 text-zinc-400" />
-              <span>{PROFILE.phone}</span>
-              {copiedKey === "phone" ? (
-                <Check className="w-3 h-3 text-emerald-400" />
-              ) : (
-                <Copy className="w-3 h-3 text-zinc-500" />
-              )}
-            </button>
-
             <button
               type="button"
               onClick={() => copy(PROFILE.email, "email")}

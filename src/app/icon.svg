@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1A1B20" />
+      <stop offset="100%" stop-color="#0B0B0E" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bg)" stroke="rgba(255,255,255,0.18)" stroke-width="2" />
+
+  <!-- First P -->
+  <path
+    fill="#F5F5F7"
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M13 18H23.5C28.2 18 31 21 31 26C31 31 28.2 34 23.5 34H18.5V46H13V18ZM18.5 22.8V29.2H23C24.9 29.2 26 28 26 26C26 24 24.9 22.8 23 22.8H18.5Z"
+  />
+
+  <!-- Second P -->
+  <path
+    fill="#EAE4D7"
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M34 18H44.5C49.2 18 52 21 52 26C52 31 49.2 34 44.5 34H39.5V46H34V18ZM39.5 22.8V29.2H44C45.9 29.2 47 28 47 26C47 24 45.9 22.8 44 22.8H39.5Z"
+  />
+
+  <!-- Warm studio accent dot -->
+  <circle cx="48.5" cy="43" r="3.2" fill="#D99F62" />
+</svg>

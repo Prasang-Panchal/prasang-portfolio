@@ -271,13 +271,14 @@ export function TechIcon({ iconKey = "code", className = "w-4 h-4" }: TechIconPr
       );
     case "vscode":
       return (
-        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-          <path
-            d="M17.2 3L21 4.8V19.2L17.2 21L7.6 12L4.2 14.6L3 13.4L6.1 12L3 10.6L4.2 9.4L7.6 12L17.2 3Z"
-            fill="#007ACC"
-          />
-          <path d="M17.2 3V21L21 19.2V4.8L17.2 3Z" fill="#24B0F8" />
-        </svg>
+        <Image
+          src="/icons/vscode.svg"
+          alt=""
+          width={16}
+          height={16}
+          className={className}
+          aria-hidden="true"
+        />
       );
     case "sql":
       return <Database className={`${className} text-sky-400`} />;
