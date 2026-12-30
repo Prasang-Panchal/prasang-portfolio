@@ -1,71 +1,74 @@
 @import "tailwindcss";
 
 :root {
-  --bg-primary: #0b0b0e;
-  --bg-elevated: #141418;
-  --text-primary: #f5f5f7;
-  --text-secondary: #a1a1aa;
-  --hairline: rgba(255, 255, 255, 0.1);
+  --paper: #f4f1ea;
+  --paper-elevated: #fbf9f5;
+  --ink: #141413;
+  --ink-muted: #5c5a55;
+  --charcoal: #111214;
+  --hairline: rgba(20, 20, 19, 0.1);
 }
 
 html {
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
+  background-color: var(--paper);
+  color: var(--ink);
   scroll-behavior: auto; /* Driven by Lenis */
 }
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter",
     "Segoe UI", sans-serif;
-  background-color: #0b0b0e;
-  background-image: radial-gradient(
-    ellipse 80% 50% at 65% 0%,
-    rgba(217, 159, 98, 0.08),
-    transparent 70%
-  );
+  background-color: var(--paper);
+  color: var(--ink);
   min-height: 100vh;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Apple-inspired Liquid Glass — understated frosted depth & hairline specular edge */
-.liquid-glass {
+.font-editorial {
+  font-family: "Instrument Serif", "Playfair Display", Georgia, "Times New Roman", serif;
+  font-style: italic;
+}
+
+/* Warm frosted glass for light studio paper & dark studio contrast */
+.paper-glass {
+  background: rgba(251, 249, 245, 0.78);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(20, 20, 19, 0.08);
+  box-shadow: 0 12px 36px -18px rgba(20, 20, 19, 0.14);
+}
+
+.paper-card {
   position: relative;
-  background: rgba(24, 24, 29, 0.64);
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
-    0 24px 60px -24px rgba(0, 0, 0, 0.85);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(20, 20, 19, 0.09);
+  box-shadow: 0 14px 40px -24px rgba(20, 20, 19, 0.18);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease, box-shadow 0.35s ease, background-color 0.3s ease;
 }
 
-.liquid-glass-pill {
-  background: rgba(28, 28, 34, 0.72);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
-    0 12px 32px -12px rgba(0, 0, 0, 0.75);
+.paper-card:hover {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(20, 20, 19, 0.22);
+  box-shadow: 0 24px 56px -24px rgba(20, 20, 19, 0.22);
 }
 
-.liquid-glass-card {
+.dark-studio-card {
   position: relative;
-  background: rgba(22, 22, 27, 0.68);
-  backdrop-filter: blur(22px) saturate(160%);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
-    0 18px 44px -22px rgba(0, 0, 0, 0.8);
-  transition: border-color 0.3s ease, background-color 0.3s ease;
+  background: rgba(24, 25, 28, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 24px 60px -26px rgba(0, 0, 0, 0.65);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease, background-color 0.3s ease;
 }
 
-.liquid-glass-card:hover {
-  border-color: rgba(255, 255, 255, 0.2);
-  background: rgba(28, 28, 34, 0.76);
+.dark-studio-card:hover {
+  background: rgba(30, 31, 36, 0.96);
+  border-color: rgba(255, 255, 255, 0.24);
 }
 
 /* Custom subtle scrollbar */
@@ -73,17 +76,17 @@ body {
   width: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #0b0b0e;
+  background: #f4f1ea;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(20, 20, 19, 0.2);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.28);
+  background: rgba(20, 20, 19, 0.38);
 }
 
-/* Seamless continuous coffee steam (0 -> peak -> 0 opacity, no loop pop) */
+/* Seamless continuous coffee steam */
 @keyframes steamRiseA {
   0% {
     opacity: 0;
@@ -145,42 +148,77 @@ body {
   animation: monitorGlow 5.6s ease-in-out infinite;
 }
 
-/* Subtle architectural dot texture & slow ambient light drift */
-.studio-ambient-dots {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 28px 28px;
-  mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, black 15%, transparent 82%);
-  -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, black 15%, transparent 82%);
+/* Smooth continuous technology strip */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-33.333%, 0, 0);
+  }
 }
 
-@keyframes ambientDriftWarm {
+.marquee-track {
+  animation: marqueeScroll 30s linear infinite;
+  will-change: transform;
+}
+
+@keyframes marqueeScrollReverse {
+  0% {
+    transform: translate3d(-33.333%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-track-reverse {
+  animation: marqueeScrollReverse 32s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track:hover,
+.marquee-track-reverse:hover {
+  animation-play-state: paused;
+}
+
+/* Gentle breathing float for hero studio frame */
+@keyframes gentleFloat {
   0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.75;
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translate3d(-28px, 22px, 0) scale(1.06);
-    opacity: 1;
+    transform: translate3d(0, -7px, 0);
   }
 }
 
-@keyframes ambientDriftCool {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.65;
-  }
-  50% {
-    transform: translate3d(26px, -20px, 0) scale(1.08);
-    opacity: 0.95;
-  }
+.hero-float-idle {
+  animation: gentleFloat 6.2s ease-in-out infinite;
+  will-change: transform;
 }
 
-.ambient-orb-warm {
-  animation: ambientDriftWarm 18s ease-in-out infinite;
-  will-change: transform, opacity;
+/* Dual-arrow Awwwards hover swap */
+.arrow-swap-wrap {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
 }
 
-.ambient-orb-cool {
-  animation: ambientDriftCool 22s ease-in-out infinite;
-  will-change: transform, opacity;
+.arrow-swap-primary,
+.arrow-swap-secondary {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.arrow-swap-secondary {
+  position: absolute;
+  inset: 0;
+  transform: translate(-115%, 115%);
+}
+
+.group:hover .arrow-swap-primary {
+  transform: translate(115%, -115%);
+}
+
+.group:hover .arrow-swap-secondary {
+  transform: translate(0, 0);
 }

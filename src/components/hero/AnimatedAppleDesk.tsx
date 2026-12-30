@@ -46,7 +46,6 @@ export default function AnimatedAppleDesk() {
   const rotateYTo = useRef<gsap.QuickToFunc | null>(null);
   const [imageLoaded, setImageLoaded] = useState(false);
 
-  // Catch cached images that finished loading before React hydration
   useEffect(() => {
     const img = imgRef.current;
     if (img && img.complete && img.naturalWidth > 0) {
@@ -59,13 +58,13 @@ export default function AnimatedAppleDesk() {
     if (!frame) return;
 
     const ctx = gsap.context(() => {
-      gsap.set(frame, { transformPerspective: 1200 });
+      gsap.set(frame, { transformPerspective: 1200, transformStyle: "preserve-3d" });
       rotateXTo.current = gsap.quickTo(frame, "rotateX", {
-        duration: 0.5,
+        duration: 0.45,
         ease: "power2.out",
       });
       rotateYTo.current = gsap.quickTo(frame, "rotateY", {
-        duration: 0.5,
+        duration: 0.45,
         ease: "power2.out",
       });
     }, frameRef);
@@ -77,15 +76,23 @@ export default function AnimatedAppleDesk() {
     const frame = frameRef.current;
     if (!frame) return;
     const rect = frame.getBoundingClientRect();
-    const nx = (e.clientX - rect.left) / rect.width - 0.5;
-    const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    rotateYTo.current?.(nx * 4);
-    rotateXTo.current?.(ny * -3);
+    const px = e.clientX - rect.left;
+    const py = e.clientY - rect.top;
+    const nx = px / rect.width - 0.5;
+    const ny = py / rect.height - 0.5;
+
+    rotateYTo.current?.(nx * 8);
+    rotateXTo.current?.(ny * -6);
+
+    frame.style.setProperty("--gx", `${(px / rect.width) * 100}%`);
+    frame.style.setProperty("--gy", `${(py / rect.height) * 100}%`);
+    frame.style.setProperty("--g-opacity", "1");
   };
 
   const handleMouseLeave = () => {
     rotateYTo.current?.(0);
     rotateXTo.current?.(0);
+    frameRef.current?.style.setProperty("--g-opacity", "0");
   };
 
   return (
@@ -93,13 +100,13 @@ export default function AnimatedAppleDesk() {
       ref={frameRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="liquid-glass rounded-3xl p-2 sm:p-2.5 overflow-hidden select-none"
+      className="hero-desk-parallax rounded-[28px] p-2 bg-[#141413] shadow-[0_36px_90px_-28px_rgba(20,20,19,0.42)] overflow-hidden select-none will-change-transform"
     >
-      <div className="relative w-full aspect-[3/2] rounded-2xl overflow-hidden bg-zinc-950">
+      <div className="relative w-full aspect-[3/2] rounded-[22px] overflow-hidden bg-zinc-900">
         {!imageLoaded && (
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-br from-zinc-900 via-zinc-950 to-zinc-900 animate-pulse"
+            className="absolute inset-0 bg-gradient-to-br from-zinc-800 via-zinc-900 to-zinc-800 animate-pulse"
           />
         )}
 
@@ -119,7 +126,16 @@ export default function AnimatedAppleDesk() {
           }`}
         />
 
-        {/* Render monitor glow & mug steam only once the image finishes loading */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+          style={{
+            opacity: "var(--g-opacity, 0)",
+            background:
+              "radial-gradient(500px circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,0.12), transparent 55%)",
+          }}
+        />
+
         {imageLoaded && (
           <>
             <div
@@ -148,13 +164,7 @@ export default function AnimatedAppleDesk() {
             >
               <svg viewBox="0 0 60 84" className="w-full h-full overflow-visible">
                 <defs>
-                  <filter
-                    id="steamBlur"
-                    x="-40%"
-                    y="-40%"
-                    width="180%"
-                    height="180%"
-                  >
+                  <filter id="steamBlur" x="-40%" y="-40%" width="180%" height="180%">
                     <feGaussianBlur stdDeviation="2.2" />
                   </filter>
                 </defs>

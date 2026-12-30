@@ -113,9 +113,9 @@ export function TechIcon({ iconKey = "code", className = "w-4 h-4" }: TechIconPr
     case "express":
       return (
         <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-          <circle cx="12" cy="12" r="10" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)" strokeWidth="1.2" />
-          <path d="M5.5 12H10.5M5.5 12C5.5 10.2 6.8 9 8.2 9C9.6 9 10.5 10.1 10.5 11.8M5.5 12C5.5 13.8 6.8 15 8.4 15C9.4 15 10.1 14.6 10.5 14" stroke="#FFFFFF" strokeWidth="1.4" strokeLinecap="round" />
-          <path d="M13 9.2L18 14.8M18 9.2L13 14.8" stroke="#FFFFFF" strokeWidth="1.5" strokeLinecap="round" />
+          <circle cx="12" cy="12" r="10" fill="currentColor" fillOpacity="0.08" stroke="currentColor" strokeOpacity="0.25" strokeWidth="1.2" />
+          <path d="M5.5 12H10.5M5.5 12C5.5 10.2 6.8 9 8.2 9C9.6 9 10.5 10.1 10.5 11.8M5.5 12C5.5 13.8 6.8 15 8.4 15C9.4 15 10.1 14.6 10.5 14" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+          <path d="M13 9.2L18 14.8M18 9.2L13 14.8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
         </svg>
       );
     case "postgresql":
